@@ -4,23 +4,21 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Concurso {
+public class Concurso implements  GestorConcursos {
     private final int id_concurso;
     private final String nombre;
     private LocalDate fechaInicInscripcion, fechaFinInscripcion;
     private List<Participante> participantes;
     private Inscripciones inscripciones;
     private static int contadorID;
-    private Notificar notificar;
 
-    public Concurso(String nombre, LocalDate fechaInicInscripcion, LocalDate fechaFinInscripcion, Inscripciones inscripciones, Notificar notificar) {
+    public Concurso(String nombre, LocalDate fechaInicInscripcion, LocalDate fechaFinInscripcion, Inscripciones inscripciones) {
         this.id_concurso = contadorID++;
         this.nombre = nombre;
         this.fechaInicInscripcion = fechaInicInscripcion;
         this.fechaFinInscripcion = fechaFinInscripcion;
         this.participantes = new ArrayList<>();
         this.inscripciones = inscripciones;
-        this.notificar = notificar;
     }
 
     public void verificarFueraDeFecha(LocalDate fechaActual) {
@@ -43,11 +41,10 @@ public class Concurso {
         //acceso a la base aca?
         this.inscripciones.anotarInscripcion(fechaActual, participante.obtenerDniDeParticipante(),
                 this.id_concurso);
-        notificarInscripcion(participante.pasarEmail());
     }
 
-    public void notificarInscripcion(String contacto) {
-        this.notificar.enviarMail(contacto, "Inscripcion a " + this.nombre,
-                "Participante inscripto correctamente al ¿" + this.nombre);
+
+    public String nombre() {
+        return this.nombre;
     }
 }

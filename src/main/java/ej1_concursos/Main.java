@@ -18,7 +18,7 @@ public class Main {
 
         Inscripciones baseDeDatos = new InscripcionParticipantesJDBC();
         Concurso concursoConBD = new Concurso("Concurso pulseadas",
-                LocalDate.now(),LocalDate.now().plusDays(3), baseDeDatos, new EnviarMail());
+                LocalDate.now(),LocalDate.now().plusDays(3), baseDeDatos);
         concursoConBD.insertarParticipante(participante, LocalDate.now().plusDays(1));
 
         //Ocurre un problema con enviar muchos mail por segundo, el Theard.sleep() deja "durmiendo" o pausado

@@ -8,10 +8,10 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.time.LocalDate;
 
 public class ConcursoTest {
-    private Concurso concurso;
     private Participante participante;
     private FakeInscripcion participantesAnotados;
     private FakeMail mail;
+    private GestorConcursos concurso;
 
     @BeforeEach
     public void setUp() {
@@ -22,7 +22,8 @@ public class ConcursoTest {
         participantesAnotados = new FakeInscripcion();
         mail = new FakeMail();
         concurso = new Concurso("Concurso pulseadas",
-                LocalDate.now(),LocalDate.now().plusDays(3), participantesAnotados, mail);
+                LocalDate.now(),LocalDate.now().plusDays(3), participantesAnotados);
+        concurso = new ConcursoDecorator(concurso, mail);
         participante = new Participante(41995847,"Diego",
                 "Ibañez", "diegotetobias@gmail.com");
     }
